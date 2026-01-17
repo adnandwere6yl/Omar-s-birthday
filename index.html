@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معايدة لأخي الغالي</title>
+
+<style>
+:root{
+  --dark:#0f172a;
+  --main:#1e40af;
+  --light:#3b82f6;
+  --bg:#f8fafc;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Cairo', Arial, sans-serif;
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--dark),var(--main),var(--light));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:16px;
+  overflow:scroll;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#fff;
+  width:100%;
+  max-width:420px;
+  border-radius:26px;
+  box-shadow:0 30px 70px rgba(0,0,0,.35);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  z-index:5;
+}
+
+/* ===== HEADER ===== */
+.card-header{
+  background:linear-gradient(135deg,#1e40af,#3b82f6);
+  color:#fff;
+  padding:26px 20px;
+  text-align:center;
+  border-radius:26px 26px 0 0;
+}
+
+.card-header h1{
+  margin:0;
+  font-size:1.6rem;
+  font-weight:900;
+}
+
+.subtitle{
+  margin-top:10px;
+  font-size:.95rem;
+  opacity:.9;
+}
+
+/* ===== BODY ===== */
+.card-body{
+  padding:22px 20px;
+  text-align:center;
+  background:#fff;
+}
+
+.photo{
+  width:100%;
+  border-radius:18px;
+  margin-bottom:18px;
+  box-shadow:0 15px 40px rgba(30,64,175,.25);
+}
+
+.message{
+  font-size:1rem;
+  line-height:1.8;
+  color:#1f2933;
+}
+
+.message p{
+  margin:10px 0;
+}
+
+.highlight{
+  font-weight:800;
+  color:var(--main);
+}
+
+/* ===== GIFT ===== */
+.box{
+  width:95px;
+  height:95px;
+  background:linear-gradient(var(--light),var(--main));
+  margin:22px auto 8px;
+  border-radius:20px;
+  cursor:pointer;
+  position:relative;
+  box-shadow:0 18px 45px rgba(59,130,246,.55);
+  transition:transform .3s;
+}
+
+.box:hover{
+  transform:translateY(-6px);
+}
+
+.box::before{
+  content:"";
+  position:absolute;
+  top:-18px;
+  left:10px;
+  right:10px;
+  height:26px;
+  background:#020617;
+  border-radius:12px;
+}
+
+.cta{
+  font-weight:800;
+  color:var(--main);
+  margin-bottom:6px;
+}
+
+/* ===== FOOTER ===== */
+.card-footer{
+  padding:14px;
+  text-align:center;
+  font-size:.85rem;
+  color:#475569;
+  background:#f1f5f9;
+  border-radius:0 0 26px 26px;
+}
+
+/* ===== BALLOONS ===== */
+.balloon{
+  position:fixed;
+  bottom:-120px;
+  width:42px;
+  height:58px;
+  border-radius:50% 50% 45% 45%;
+  animation:floatUp linear forwards;
+  z-index:1;
+  opacity:.9;
+}
+
+.balloon::after{
+  content:"";
+  position:absolute;
+  bottom:-22px;
+  left:50%;
+  width:2px;
+  height:22px;
+  background:rgba(0,0,0,.2);
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-130vh)}
+}
+
+@media(max-width:480px){
+  .card-header h1{font-size:1.4rem}
+  .message{font-size:.95rem}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <h1>🎉 كل عام وأنت بخير 🎉</h1>
+    <div class="subtitle">أخي الغالي… يومك غير عن كل الأيام 💙</div>
+  </div>
+
+  <div class="card-body">
+    <img class="photo" src="3.jpg" alt="صورة أخي الغالي">
+
+    <div class="message">
+      <p>في يومك المميّز، حابب قلك كلمة من القلب:</p>
+      <p class="highlight">أنت السند، والفخر، والقدوة 👑</p>
+      <p>الله يكتب لك أيام مليانة إنجاز، وخطواتك دايمًا للأمام 🚀</p>
+      <p class="highlight">كل سنة وأنت أقوى، أنجح، وأقرب لأحلامك ✨</p>
+    </div>
+
+    <div class="box" onclick="openGift()"></div>
+    <div class="cta">اضغط الهدية وشوف المفاجأة 🎁</div>
+  </div>
+
+  <div class="card-footer">
+    معايدة خاصة من أخوك <strong>المهندس عدنان</strong> 💙
+  </div>
+</div>
+
+<script>
+function playSound(){
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type="triangle";
+  osc.frequency.value=880;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  gain.gain.setValueAtTime(0.001,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.2,ctx.currentTime+0.05);
+  gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.5);
+  osc.start();
+  osc.stop(ctx.currentTime+0.5);
+}
+
+function vibrate(){
+  if(navigator.vibrate){
+    navigator.vibrate([200,100,200]);
+  }
+}
+
+function createBalloon(){
+  const b=document.createElement("div");
+  b.className="balloon";
+  const colors=["#3b82f6","#22c55e","#ef4444","#eab308","#a855f7","#ec4899"];
+  b.style.background=colors[Math.floor(Math.random()*colors.length)];
+  b.style.left=Math.random()*100+"vw";
+  b.style.animationDuration=(6+Math.random()*4)+"s";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),10000);
+}
+
+function openGift(){
+  playSound();
+  vibrate();
+  for(let i=0;i<18;i++){
+    setTimeout(createBalloon,i*120);
+  }
+  alert("🎉 كل عام وأنت بخير يا بطل! الله يديم عليك النجاح 💙");
+}
+</script>
+
+</body>
+</html>
